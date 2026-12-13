@@ -2,20 +2,20 @@ import './Playbar.css'
 import { useRef ,useState } from 'react';
 import { Play, Pause } from "lucide-react";
 import type {AudioProps} from '@/models/Audio'
-import {MusicRouter} from '@/viewmodles/musicrouter'
+// import {MusicRouter} from '@/viewmodles/musicrouter'
 import {useProgress,play,formatTime} from "@/viewmodles/audio"
 import {Slider} from "antd"
+import {useAudioUrl} from '@/viewmodles/musicrouter'
 function Playbar() {
     const audioRef = useRef<HTMLAudioElement>(null);
-    const [music, setMusic] = useState<string>("https://a.animethemes.moe/UchiageHanabi-ED1.ogg");
-    MusicRouter.register("musicurl",setMusic);
-    console.log("Playbar: ",music);
+    const audioUrl =  useAudioUrl();
+    console.log("Playbar: ",audioUrl);
     return(
         <>
     <footer className="player-bar">
         <div className="player-bar__display">
             </div>
-        <Audio audioRef={audioRef} src={music}></Audio>
+        <Audio audioRef={audioRef} src={audioUrl}></Audio>
     </footer>
     </>);
 }

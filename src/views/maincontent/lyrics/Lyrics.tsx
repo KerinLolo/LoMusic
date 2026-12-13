@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Sparkle } from "lucide-react";
 import { MusicRouter } from "@/viewmodles/musicrouter";
 import type {Lyrics as LyricLine} from "@/models/maincontent/lyrics/lyrics";
-
+import { useAudioUrl } from "@/viewmodles/musicrouter";
 const sentences = [
   "暂时没有找到这首歌的同步歌词。",
   "那么千恋＊万花 GalGame王! 哈！老吴老吴老吴",
@@ -36,8 +36,9 @@ const sentences = [
 export default function Lyrics() {
   const [musicName, setMusicName] = useState("Uchiage Hanabi");
   const [lyrics, setLyrics] = useState<LyricLine[]|null>(null);
-  const [audioUrl, setAudioUrl] = useState<string>(MusicRouter.getMap("audioUrl") ?? "");
-  MusicRouter.register("audioUrl", setAudioUrl);
+  // const [audioUrl, setAudioUrl] = useState<string>(MusicRouter.getMap("audioUrl") ?? "");
+  const audioUrl = useAudioUrl();
+  // MusicRouter.register("audioUrl", setAudioUrl);
   useEffect(() => {
     let cancelled = false;
     const fetchMusicName = async () => {

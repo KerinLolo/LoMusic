@@ -31,12 +31,39 @@
         0 -3px 10px rgba(255, 255, 255, 0.5),
         -6px 3px 20px rgba(199, 26, 153, 0.5),
         0 0 10px rgba(0,0,0,0.5);
+    justify-content: center;
     align-items: center;
     color: var(--color-pink);
     text-shadow: 
         0 0 4px #fff,
         -2px -2px 2px rgba(6, 20, 82, 0.5),
         3px 3px 5px rgba(6, 51, 80, 0.5);
+}
+/* 小白璃修改：上下两行等高，歌名居中，卷叶留在左卡里。 */
+.displaycard-song {
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    place-items: center;
+    gap: 12px;
+}
+.displaycard-song-name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+.displaycard-favorite-row {
+    width: min(100%, 226px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    place-items: center;
+    gap: 8px;
+    color: #a15378;
+    font: 17px/1.2 Georgia, serif;
+    text-shadow: none;
+    white-space: nowrap;
 }
 .displaycard-center-right{
     border: 1px solid red;
@@ -46,18 +73,58 @@
     font-size: 25px;
     cursor: pointer;
     display: flex;
+    flex-direction: column;
     border-radius: 10px;
     box-shadow: 
         0 -3px 10px rgba(255, 255, 255, 0.5),
         6px 3px 20px rgba(199, 26, 153, 0.5),
         0 0 10px rgba(0,0,0,0.5);
     align-items: center;
+    /* 小白璃修改：沿纵向居中文案组。 */
+    justify-content: center;
     color: var(--color-pink);
     text-shadow: 
         0 0 4px #fff,
         -2px -2px 2px rgba(6, 20, 82, 0.5),
         3px 3px 5px rgba(6, 51, 80, 0.5);
 }
+/* 小白璃修改：上下花饰用渐隐细线收边。 */
+.displaycard-caption {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+}
+.displaycard-caption-text {
+    overflow-wrap: anywhere;
+}
+.displaycard-caption-ornament {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c54a86;
+    font: 20px/1 Georgia, serif;
+    text-shadow: none;
+}
+.displaycard-caption-ornament::before,
+.displaycard-caption-ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+}
+.displaycard-caption-ornament::before {
+    background: linear-gradient(to right, transparent, currentColor);
+}
+.displaycard-caption-ornament::after {
+    background: linear-gradient(to left, transparent, currentColor);
+}
+.displaycard-caption-ornament-bottom {
+    /* 小白璃修改：底饰字符略小，行高与上边饰一致。 */
+    font-size: 15px;
+    line-height: 20px;
+}
+
 .displaycard-center-img{
     width: 100%;
     height: 100%;
@@ -70,5 +137,11 @@
 .displaycard-center-left,
 .displaycard-center-right {
     position: relative;
+}
+
+/* 小白璃修改：左右文字卡从预览的浅粉底色过渡到主题粉。 */
+.displaycard-center-left,
+.displaycard-center-right {
+    background: linear-gradient(145deg, #fae3ee, rgb(246, 173, 198));
 }
 

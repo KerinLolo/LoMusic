@@ -1,4 +1,5 @@
-import { MusicRouter } from "./musicrouter";
+
+import { MusicRouter} from "./musicrouter";
 
 export async function changeMusic({
   nextDirection,
@@ -21,12 +22,20 @@ export async function changeMusic({
     console.error("切换歌曲失败:", error);
   }
 }
-
 export async function setSelectedMusic() {
   try {
-    await MusicRouter.setUrl(MusicRouter.gethook("musicurl"));
+    await MusicRouter.setUrl();
     await MusicRouter.getLyrics();
   } catch (error) {
     console.error("更新播放歌曲失败:", error);
   }
 }
+
+// export async function setSelectedMusic() {
+//   try {
+//     await MusicRouter.setUrl(MusicRouter.gethook(suscribeType.audiourl));
+//     await MusicRouter.getLyrics();
+//   } catch (error) {
+//     console.error("更新播放歌曲失败:", error);
+//   }
+// }

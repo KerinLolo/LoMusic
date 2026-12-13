@@ -9,7 +9,7 @@ function Sidebar() {
         <ul >
           <li className="nav-link" onClick={()=>navigate("/app/Lyrics")}>歌词界面</li>
           <li className="nav-link">我的喜欢</li>
-          <li className="nav-link">最近听过</li>
+          <li className="nav-link">视频MV</li>
           <li className="nav-link" onClick={()=>navigate("/app/introduce")}>介绍</li>
         </ul>
         <div className='sidebar-beneath'>

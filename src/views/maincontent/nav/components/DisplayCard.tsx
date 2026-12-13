@@ -2,6 +2,8 @@ import "./DisplayCard.css";
 import { AnimatePresence, motion } from "motion/react";
 import type { displayCardProps } from "@/models/maincontent/nav/displaycard";
 import { BorderStars } from "./BorderStars";
+import { FavoriteButton } from "./FavoriteButton";
+import { PlayVideoButton } from "./PlayVideoButton";
 
 export function DisplayCardLeft({
   display,
@@ -22,7 +24,16 @@ export function DisplayCardLeft({
           exit="exit"
           transition={{ duration: reduceMotion ? 0 : 0.4, ease: "easeInOut" }}
         >
-          {display.musicName}
+          {/* 小白璃修改：左卡按收藏、歌名、播放视频分三行布局。 */}
+          <div className="displaycard-song">
+            <div className="displaycard-favorite-row">
+              <span aria-hidden="true">· ✧ ☙</span>
+              <FavoriteButton />
+              <span aria-hidden="true">❧ ✧ ·</span>
+            </div>
+            <div className="displaycard-song-name">{display.musicName}</div>
+            <PlayVideoButton />
+          </div>
           <BorderStars />
         </motion.div>
       </AnimatePresence>
@@ -57,7 +68,16 @@ export function DisplayCardRight({
           }
           whileTap={reduceMotion ? undefined : { scale: 0.98 }}
         >
-          {display.captions}
+          {/* 小白璃修改：上方用卷叶与星芒，下方用圆点与空心菱形收尾。 */}
+          <div className="displaycard-caption">
+            <div className="displaycard-caption-ornament" aria-hidden="true">
+              ☙ ✦ ❧
+            </div>
+            <div className="displaycard-caption-text">{display.captions}</div>
+            <div className="displaycard-caption-ornament displaycard-caption-ornament-bottom" aria-hidden="true">
+              · ◇ ·
+            </div>
+          </div>
           <BorderStars />
         </motion.div>
       </AnimatePresence>

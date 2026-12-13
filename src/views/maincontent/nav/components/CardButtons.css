@@ -1,0 +1,56 @@
+/* 小白璃修改：按钮样式独立于卡片布局，方便在其他位置复用。 */
+.song-card-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid #d99bb9;
+    border-radius: 999px;
+    color: #913665;
+    box-shadow: 0 3px 12px #ba56793f, inset 0 1px #fff8fc;
+    font: 600 14px/1.2 system-ui, sans-serif;
+    text-shadow: none;
+    cursor: pointer;
+}
+
+.song-card-button:focus-visible {
+    outline: 2px solid #913665;
+    outline-offset: 3px;
+}
+
+.song-card-button--favorite {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: linear-gradient(155deg, #fff8fc, #f9dcec);
+}
+
+.song-card-button--favorite[aria-pressed="true"] {
+    color: #b82049;
+}
+
+.song-card-button--favorite[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.song-card-button--video {
+    background: linear-gradient(110deg, #f8d5e8, #eee3fc);
+    white-space: nowrap;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .song-card-button svg {
+        transition: transform 240ms ease-out;
+    }
+
+    .song-card-button--favorite:hover svg {
+        transform: scale(1.12);
+    }
+
+    .song-card-button--video:hover svg {
+        transform: translateX(2px);
+    }
+}
