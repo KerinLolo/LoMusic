@@ -1,0 +1,229 @@
+/* 小白璃修改：让收藏页的路由动画容器撑满主内容区。 */
+.content > div:has(> .favorites) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.favorites {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 34px;
+    color: #f5d5e4;
+    /* 小白璃修改：深梅紫铺底，只在四边各融入一层淡粉。 */
+    --favorites-edge-tint: rgb(246 173 198 / 22%);
+    background:
+        linear-gradient(to bottom, var(--favorites-edge-tint), transparent 48px),
+        linear-gradient(to top, var(--favorites-edge-tint), transparent 48px),
+        linear-gradient(to right, var(--favorites-edge-tint), transparent 48px),
+        linear-gradient(to left, var(--favorites-edge-tint), transparent 48px),
+        #352338;
+}
+
+.favorites-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.favorites-eyebrow {
+    margin-bottom: 6px;
+    color: #c8a8b7;
+    font: 600 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .22em;
+}
+
+.favorites h1 {
+    margin: 0;
+    font: 500 34px/1.1 Georgia, serif;
+}
+
+.favorites-header-ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #e4a9c7;
+    font: 22px/1 Georgia, serif;
+}
+
+.favorites-header-ornament i {
+    font-size: 27px;
+    font-style: normal;
+    text-shadow: 0 0 14px #e6a9ca66;
+}
+
+.favorites-intro {
+    display: grid;
+    grid-template-columns: minmax(20px, 1fr) auto minmax(20px, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin: 0 6% 28px;
+    color: #c8a8b7;
+    font: 400 13px/1.3 system-ui, sans-serif;
+    letter-spacing: .08em;
+}
+
+.favorites-intro div {
+    white-space: nowrap;
+}
+
+.favorites-intro b {
+    color: #e3a3c2;
+    font: 18px/1 Georgia, serif;
+}
+
+.favorites-intro span,
+.favorites-footer-ornament span {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #8e5778);
+}
+
+.favorites-intro span:last-child,
+.favorites-footer-ornament span:last-child {
+    background: linear-gradient(to left, transparent, #8e5778);
+}
+
+.favorites-list {
+    display: grid;
+    gap: 14px;
+}
+
+.music-card {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #8e5778aa;
+    border-radius: 18px;
+    background: #442c43eb;
+    box-shadow: 0 8px 24px #00000040;
+    transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.music-card:hover {
+    transform: translateY(-2px);
+    background: #51334f;
+    box-shadow: 0 14px 30px #00000040;
+}
+
+.music-card-cover {
+    width: 82px;
+    aspect-ratio: 1;
+    border-radius: 15px;
+    border: 1px solid #8e5778aa;
+    object-fit: cover;
+}
+
+.music-card-info {
+    min-width: 0;
+}
+
+.music-card-kicker,
+.music-card-meta {
+    color: #c8a8b7;
+    font: 500 12px/1.3 system-ui, sans-serif;
+}
+
+.music-card h2 {
+    margin: 4px 0 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #f5d5e4;
+    font: 500 21px/1.2 Georgia, serif;
+}
+
+.music-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.song-card-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #8e5778;
+    border-radius: 999px;
+    color: #f5d5e4;
+    background: #653b5b;
+    box-shadow: 0 4px 14px #00000040, inset 0 1px #ffffff18;
+    font: 600 13px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.song-card-button--favorite {
+    width: 44px;
+    padding: 0;
+}
+
+.song-card-button--favorite[aria-pressed="true"] {
+    color: #ff759a;
+}
+
+.song-card-button--favorite[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.song-card-button--video {
+    background: linear-gradient(110deg, #653b5b, #58405e);
+    white-space: nowrap;
+}
+
+.song-card-button:focus-visible {
+    outline: 2px solid #e3a3c2;
+    outline-offset: 3px;
+}
+
+.favorites-footer-ornament {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    color: #d49ab9;
+    font: 14px/1 Georgia, serif;
+}
+
+@media (max-width: 560px) {
+    .favorites {
+        padding: 24px 16px;
+    }
+
+    .favorites-header-ornament {
+        display: none;
+    }
+
+    .favorites-intro {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .favorites-intro div {
+        white-space: normal;
+        text-align: center;
+    }
+
+    .music-card {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .music-card-cover {
+        width: 64px;
+    }
+
+    .music-card-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}

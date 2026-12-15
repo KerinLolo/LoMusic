@@ -33,11 +33,6 @@
         0 0 10px rgba(0,0,0,0.5);
     justify-content: center;
     align-items: center;
-    color: var(--color-pink);
-    text-shadow: 
-        0 0 4px #fff,
-        -2px -2px 2px rgba(6, 20, 82, 0.5),
-        3px 3px 5px rgba(6, 51, 80, 0.5);
 }
 /* 小白璃修改：上下两行等高，歌名居中，卷叶留在左卡里。 */
 .displaycard-song {
@@ -82,11 +77,12 @@
     align-items: center;
     /* 小白璃修改：沿纵向居中文案组。 */
     justify-content: center;
-    color: var(--color-pink);
-    text-shadow: 
-        0 0 4px #fff,
-        -2px -2px 2px rgba(6, 20, 82, 0.5),
-        3px 3px 5px rgba(6, 51, 80, 0.5);
+}
+/* 小白璃修改：用深梅色提高歌名和文案在粉色渐变上的可读性。 */
+.displaycard-song-name,
+.displaycard-caption-text {
+    color: #663b50;
+    text-shadow: 0 1px 2px rgba(255, 248, 251, 0.65);
 }
 /* 小白璃修改：上下花饰用渐隐细线收边。 */
 .displaycard-caption {

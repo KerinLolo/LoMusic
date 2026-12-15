@@ -4,16 +4,19 @@ import { SearchModel } from "./search";
 export class MusicRouter {
   private static __dict__: Map<string, any> = new Map();
   public static isChanged: boolean = false;
-  // public static async setUrl(
+  // public static async setVedioUrl(
   //   hookfunc: React.Dispatch<React.SetStateAction<string>>,
   // ): Promise<void> {
-  //   const url = await SearchModel.getAudioUrl();
-  //   MusicRouter.setMap("audioUrl", url);
-  //   let hook = MusicRouter.gethook("audioUrl");
+  //   const url = await SearchModel.getVedioUrl();
+  //   let hook = MusicRouter.gethook("videoUrl");
   //   hook(url);
-  //   console.log("audioUrl hook", hook.name);
+  //   console.log("videoUrl hook", hook.name);
   //   hookfunc(url);
   // }
+  public static async setVedioUrl(){
+    const url = await SearchModel.getVedioUrl();
+    MusicRouter.setMap(suscribeType.vediourl, url);
+  }
   public static async setUrl(){
     const url = await SearchModel.getAudioUrl();
     MusicRouter.setMap(suscribeType.audiourl, url);
@@ -91,7 +94,7 @@ export function useAudioUrl(): string {
 
   useEffect(() => {
     const syncAudioUrl = () => {
-      setAudioUrl(MusicRouter.getMap("audioUrl") ?? "");
+      setAudioUrl(MusicRouter.getMap("audioUrl") ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg");
     };
     const unsubscribe = MusicRouter.subscribe("audioUrl", syncAudioUrl);
     syncAudioUrl(); 
@@ -100,7 +103,23 @@ export function useAudioUrl(): string {
 
   return audioUrl;
 }
+export function useVideoUrl(): string {
+  const [videoUrl, setVideoUrl] = useState<string>(
+    () => MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm",
+  );
+
+  useEffect(() => {
+    const syncVideoUrl = () => {
+      setVideoUrl(MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm");
+    };
+    const unsubscribe = MusicRouter.subscribe("videoUrl", syncVideoUrl);
+    syncVideoUrl(); 
+    return unsubscribe;
+  }, []);
+
+  return videoUrl;
+}
 export const suscribeType={
-    audiourl:"audiourl",
-    vediourl:"vediourl"
+    audiourl:"audioUrl",
+    vediourl:"videoUrl"
 };

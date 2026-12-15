@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 src/assets/fonts/*.ttf
+/server-dotnet/bin*
+/server-dotnet/obj*
+/server-dotnet/LoMusic.Server.http
+

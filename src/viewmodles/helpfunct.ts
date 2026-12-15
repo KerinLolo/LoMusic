@@ -25,6 +25,7 @@ export async function changeMusic({
 export async function setSelectedMusic() {
   try {
     await MusicRouter.setUrl();
+    console.log("Selected music URL:", MusicRouter.getMap("audioUrl"));
     await MusicRouter.getLyrics();
   } catch (error) {
     console.error("更新播放歌曲失败:", error);

@@ -5,6 +5,8 @@ import Login from './views/login/Login';
 import Lyrics from './views/maincontent/lyrics/Lyrics';
 import NavContent from './views/maincontent/nav/NavContent';
 import Introduce from './views/maincontent/introduce/Introduce';
+import Vedio from './views/maincontent/Vedio';
+import Favarites from './views/maincontent/favorites/Favarites';
 function App() {
   return (
     <Routes>
@@ -15,6 +17,8 @@ function App() {
         <Route path="/app/navcontent" element={<NavContent/>} ></Route>
         <Route path="/app/lyrics" element={<Lyrics/>} ></Route>
         <Route path="/app/introduce" element={<Introduce/>} ></Route>
+        <Route path="/app/favorites" element={<Favarites/>} ></Route>
+        <Route path="/app/vedio" element={<Vedio/>} ></Route>
       </Route> 
     </Routes>
   );
