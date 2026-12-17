@@ -17,6 +17,8 @@ namespace LoMusic.Sqlite
         }
         private static readonly string dbPath = @"./data/favorites.db";
         private static readonly string connStr = $"Data Source={dbPath}";
+        // 小白璃修改：保持原有四列顺序，新元数据追加在后面。
+        private const string musicColumns = "id, music_name, music_url, image_url, music_name_native, artist_name_main, artist_name_native";
         public static int Execute(
             SqlType operation,
             IReadOnlyDictionary<string, object?> parameters,
@@ -25,9 +27,9 @@ namespace LoMusic.Sqlite
             var sql = (operation, table) switch
             {
                 (SqlType.Insert, TableType.Music) =>
-                    "INSERT INTO music (music_name, music_url, image_url) VALUES ($music_name, $music_url, $image_url)",
+                    "INSERT INTO music (music_name, music_url, image_url, music_name_native, artist_name_main, artist_name_native) VALUES ($music_name, $music_url, $image_url, $music_name_native, $artist_name_main, $artist_name_native)",
                 (SqlType.Update, TableType.Music) =>
-                    "UPDATE music SET music_name = $music_name, music_url = $music_url, image_url = $image_url WHERE id = $id",
+                    "UPDATE music SET music_name = $music_name, music_url = $music_url, image_url = $image_url, music_name_native = $music_name_native, artist_name_main = $artist_name_main, artist_name_native = $artist_name_native WHERE id = $id",
                 (SqlType.Delete, TableType.Music) =>
                     "DELETE FROM music WHERE id = $id",
                 (SqlType.Insert, TableType.Users) =>
@@ -52,9 +54,9 @@ namespace LoMusic.Sqlite
             var sql = (table, id.HasValue) switch
             {
                 (TableType.Music, false) =>
-                    "SELECT id, music_name, music_url, image_url FROM music ORDER BY id",
+                    $"SELECT {musicColumns} FROM music ORDER BY id",
                 (TableType.Music, true) =>
-                    "SELECT id, music_name, music_url, image_url FROM music WHERE id = $id",
+                    $"SELECT {musicColumns} FROM music WHERE id = $id",
                 (TableType.Users, true) =>
                     "SELECT id, username FROM \"user\" WHERE id = $id",
                 (TableType.Users, false) =>
@@ -95,7 +97,32 @@ namespace LoMusic.Sqlite
             var user = (Id: reader.GetInt64(0), PasswordHash: reader.GetString(1));
             return reader.Read() ? null : user;
         }
+        internal static int DeleteFavoriteByUrl(string musicUrl)
+        {
+            const string sql = "DELETE FROM music WHERE music_url = $music_url";
 
+            using var connection = new SqliteConnection(connStr);
+            connection.Open();
+            using var command = CreateCommand(connection, sql,
+                new Dictionary<string, object?> { ["music_url"] = musicUrl });
+
+            return command.ExecuteNonQuery();
+        }
+        internal static bool IsFavorited(string musicUrl)
+        {
+            const string sql = "SELECT 1 FROM music WHERE music_url = $music_url LIMIT 1";
+            var parameters = new Dictionary<string, object?>
+            {
+                ["music_url"] = musicUrl, // 字典键不带 $，CreateCommand 会加
+            };
+
+            using var connection = new SqliteConnection(connStr);
+            connection.Open();
+            using var command = CreateCommand(connection, sql, parameters);
+            using var reader = command.ExecuteReader();
+
+            return reader.Read(); // 有一行就是已收藏，没行就是未收藏
+        }
         private static SqliteCommand CreateCommand(
             SqliteConnection connection,
             string sql,

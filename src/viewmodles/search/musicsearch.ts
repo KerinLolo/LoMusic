@@ -50,6 +50,22 @@ export class MusicSearchModel {
       return miku;
     }
   }
+    public static async getImageUrlSmall(cls: typeof SearchModel): Promise<string> {
+    const currentSearch = cls.getCurrentSearch();
+    if (currentSearch["searchtype"] != "musicname") {
+      throw new Error("searchtype is not musicname");
+    }
+    const data = await currentSearch.anime;
+    console.log(data);
+    const tmp = data[0].animethemes[0].anime["images"]["nodes"];
+    const res_small = tmp.find((facet) => facet["facet"] == "SMALL_COVER");
+    if (res_small) {;
+        console.log(res_small);
+      return res_small["link"];
+    }  else {
+      return miku;
+    }
+  }
   public static async getArtistName(cls: typeof SearchModel): Promise<LyricsArtist> {
      const currentSearch = cls.getCurrentSearch();
     if (currentSearch["searchtype"] != "musicname") {

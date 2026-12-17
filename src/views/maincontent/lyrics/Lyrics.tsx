@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Sparkle } from "lucide-react";
 import { MusicRouter } from "@/viewmodles/musicrouter";
 import type {Lyrics as LyricLine} from "@/models/maincontent/lyrics/lyrics";
-import { useAudioUrl } from "@/viewmodles/musicrouter";
+import { useAudioUrl, useMusicItem, useStatus } from "@/viewmodles/hooks";
 const sentences = [
   "暂时没有找到这首歌的同步歌词。",
   "那么千恋＊万花 GalGame王! 哈！老吴老吴老吴",
@@ -38,13 +38,26 @@ export default function Lyrics() {
   const [lyrics, setLyrics] = useState<LyricLine[]|null>(null);
   // const [audioUrl, setAudioUrl] = useState<string>(MusicRouter.getMap("audioUrl") ?? "");
   const audioUrl = useAudioUrl();
+  const status = useStatus();
+  const favoriteItem = useMusicItem();
   // MusicRouter.register("audioUrl", setAudioUrl);
   useEffect(() => {
     let cancelled = false;
     const fetchMusicName = async () => {
       try {
-        const name = await MusicRouter.getMusicName();
-        const result = await MusicRouter.getLyrics();
+        let name;
+        let result;
+        console.debug("Lyrics status: ", status);
+        if (!status) {
+        name = await MusicRouter.getMusicName();
+        result = await MusicRouter.getLyrics();
+      }else{
+        name = {romaji:favoriteItem.musicName,native:favoriteItem.musicNameNative};
+        // const name_=name;
+        const artist={main:favoriteItem.artistNameMain,native:favoriteItem.artistNameNative};
+        result = await MusicRouter.getLyricsI(name, artist);
+      }
+        console.debug("lyrics fetched:", result);
         if (!cancelled) {
           setMusicName(name.romaji);
           setLyrics(result);

@@ -98,6 +98,23 @@ export class AnimeSearchModel {
       return miku;
     }
   }
+    public static async getImageUrlSmall(cls: typeof SearchModel): Promise<string> {
+    const currentSearch = cls.getCurrentSearch();
+    if (currentSearch["searchtype"] != "animename") {
+      throw new Error("searchtype is not animename");
+    }
+    console.debug("currentSearch: " , currentSearch);
+    const data = await currentSearch.anime;
+    console.log("imageUrlData: ",data);
+    const tmp = data[AnimeSearchModel.musicData.animeIndex].images["nodes"];
+    const res_sma = tmp.find((facet) => facet["facet"] == "SMALL_COVER");
+    if (res_sma) {
+      console.log(res_sma);
+      return res_sma["link"];
+    } else {
+      return miku;
+    }
+  }
   public static async getArtistName(cls: typeof SearchModel): Promise<LyricsArtist> {
         const currentSearch = cls.getCurrentSearch();
     if (currentSearch["searchtype"] != "animename") {

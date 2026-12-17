@@ -107,6 +107,12 @@ export class SearchModel {
     console.log("Model: " + Model.toString());
     return await Model.getImageUrl(SearchModel);
   }
+  public static async getImageUrlSmall(): Promise<string> {
+    const searchtype = SearchModel.getSearchType();
+    const Model = SearchModel.dispatch(searchtype);
+    console.log("Model: " + Model.toString());
+    return await Model.getImageUrlSmall(SearchModel);
+  }
   public static async getTitle(): Promise<AnimeTitle | MusicTitle> {
     const searchtype = SearchModel.getSearchType();
     const Model = SearchModel.dispatch(searchtype);
@@ -144,6 +150,36 @@ export class SearchModel {
   public static async getLyrics(): Promise<Lyrics[] | null> {
     const musicName = await SearchModel.getTitle();
     const artistName = await SearchModel.getArtistName();
+    const combinations: Array<
+      [string | null | undefined, string | null | undefined]
+    > = [
+      [musicName.native, artistName.main],
+      [musicName.native, artistName.native],
+      [musicName.romaji, artistName.main],
+      [musicName.romaji, artistName.native],
+    ];
+    const searched = new Set<string>();
+    for (const [title, artist] of combinations) {
+      const trackName = title?.trim();
+      const artistName = artist?.trim();
+      if (!trackName || !artistName) continue;
+      const key = JSON.stringify([trackName, artistName]);
+      if (searched.has(key)) continue;
+      searched.add(key);
+      const lyricsRecord = await LyricsModel.searchLyrics(
+        trackName,
+        artistName,
+      );
+      if (lyricsRecord !== null && lyricsRecord.length > 0) {
+        return lyricsRecord;
+      }
+    }
+    return null;
+  }
+  public static async getLyricsI(
+    musicName: { romaji: string; native: string | null },
+    artistName: { main: string; native: string | null },
+  ): Promise<Lyrics[] | null> {
     const combinations: Array<
       [string | null | undefined, string | null | undefined]
     > = [

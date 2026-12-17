@@ -1,8 +1,7 @@
+using LoMusic.Auth;
+using LoMusic.Favorite;
 namespace LoMusic.Server
 {
-    using System;
-    using LoMusic.Auth;
-
     public class Programs
     {
         public static void Main(string[] args)
@@ -14,7 +13,11 @@ namespace LoMusic.Server
             {
                 app.MapOpenApi();
             }
-            Login.login(app);
+            Login.ToLogin(app);
+            Favorites.AddFavorite(app);
+            Favorites.CheckStatus(app);
+            Favorites.DelFavorite(app);
+            Favorites.GetFavorites(app);
             app.Run();
         }
     }

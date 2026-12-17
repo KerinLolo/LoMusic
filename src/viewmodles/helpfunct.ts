@@ -24,6 +24,7 @@ export async function changeMusic({
 }
 export async function setSelectedMusic() {
   try {
+    MusicRouter.setStatus(false);
     await MusicRouter.setUrl();
     console.log("Selected music URL:", MusicRouter.getMap("audioUrl"));
     await MusicRouter.getLyrics();

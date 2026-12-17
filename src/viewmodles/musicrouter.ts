@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import type { FavoriteItem } from "@/models/api/favorits";
 import { SearchModel } from "./search";
 
 export class MusicRouter {
@@ -13,11 +13,17 @@ export class MusicRouter {
   //   console.log("videoUrl hook", hook.name);
   //   hookfunc(url);
   // }
-  public static async setVedioUrl(){
+  public static async setVedioUrl() {
     const url = await SearchModel.getVedioUrl();
     MusicRouter.setMap(suscribeType.vediourl, url);
   }
-  public static async setUrl(){
+  public static setStatus(isChanged: boolean): void {
+    MusicRouter.setMap(suscribeType.status, isChanged);
+  }
+  public static setMusicItem(item: FavoriteItem): void {
+    MusicRouter.setMap(suscribeType.musicitem, item);
+  }
+  public static async setUrl() {
     const url = await SearchModel.getAudioUrl();
     MusicRouter.setMap(suscribeType.audiourl, url);
   }
@@ -50,6 +56,12 @@ export class MusicRouter {
   }
   public static getLyrics() {
     return SearchModel.getLyrics();
+  }
+  public static async getLyricsI(
+    musicName: { romaji: string; native: string | null },
+    artistName: { main: string; native: string | null },
+  ) {
+    return await SearchModel.getLyricsI(musicName, artistName);
   }
   public static getMusicName() {
     return SearchModel.getTitle();
@@ -87,39 +99,10 @@ export class MusicRouter {
     }
   }
 }
-export function useAudioUrl(): string {
-  const [audioUrl, setAudioUrl] = useState<string>(
-    () => MusicRouter.getMap("audioUrl") ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg",
-  );
 
-  useEffect(() => {
-    const syncAudioUrl = () => {
-      setAudioUrl(MusicRouter.getMap("audioUrl") ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg");
-    };
-    const unsubscribe = MusicRouter.subscribe("audioUrl", syncAudioUrl);
-    syncAudioUrl(); 
-    return unsubscribe;
-  }, []);
-
-  return audioUrl;
-}
-export function useVideoUrl(): string {
-  const [videoUrl, setVideoUrl] = useState<string>(
-    () => MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm",
-  );
-
-  useEffect(() => {
-    const syncVideoUrl = () => {
-      setVideoUrl(MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm");
-    };
-    const unsubscribe = MusicRouter.subscribe("videoUrl", syncVideoUrl);
-    syncVideoUrl(); 
-    return unsubscribe;
-  }, []);
-
-  return videoUrl;
-}
-export const suscribeType={
-    audiourl:"audioUrl",
-    vediourl:"videoUrl"
+export const suscribeType = {
+  audiourl: "audioUrl",
+  vediourl: "videoUrl",
+  status: "status",
+  musicitem: "musicItem",
 };

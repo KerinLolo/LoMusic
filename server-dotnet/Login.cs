@@ -1,12 +1,13 @@
+using System.Security.Cryptography;
+using System.Text;
+using LoMusic.Sqlite;
 namespace LoMusic.Auth
 {
-	using System.Security.Cryptography;
-	using System.Text;
-	using LoMusic.Sqlite;
+
 	public record LoginRequest(string Name, string Password);
 	public class Login
 	{
-		public static void login(WebApplication app)
+		public static void ToLogin(WebApplication app)
 		{
 			app.MapPost("/api/auth/login", (LoginRequest request) =>
 			{

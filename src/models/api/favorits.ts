@@ -1,7 +1,9 @@
 export interface FavoriteItem {
-    id: number;
     musicName: string;
     musicUrl: string;
     imageUrl: string;
-
+    musicNameNative: string|null;
+    artistNameMain: string;
+    artistNameNative: string|null;
+    id?: number;
 }

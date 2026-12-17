@@ -1,6 +1,6 @@
 
 import "./Vedio.css";
-import { useVideoUrl } from "@/viewmodles/musicrouter";
+import { useVideoUrl } from "@/viewmodles/hooks";
 export default function Vedio() {
   const videoUrl = useVideoUrl();
   return (
