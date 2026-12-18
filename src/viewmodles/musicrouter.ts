@@ -1,4 +1,4 @@
-import type { FavoriteItem } from "@/models/api/favorits";
+import type { FavoriteItem, FavoriteStatus } from "@/models/api/favorits";
 import { SearchModel } from "./search";
 
 export class MusicRouter {
@@ -13,19 +13,19 @@ export class MusicRouter {
   //   console.log("videoUrl hook", hook.name);
   //   hookfunc(url);
   // }
-  public static async setVedioUrl() {
-    const url = await SearchModel.getVedioUrl();
-    MusicRouter.setMap(suscribeType.vediourl, url);
+  public static async setVideoUrl() {
+    const url = await SearchModel.getVideoUrl();
+    MusicRouter.setMap(suscribeType.videoUrl, url);
   }
-  public static setStatus(isChanged: boolean): void {
-    MusicRouter.setMap(suscribeType.status, isChanged);
+  public static setFavoriteStatus(favoritesStatus:FavoriteStatus): void {
+    MusicRouter.setMap(suscribeType.favoriteStatus, favoritesStatus);
   }
   public static setMusicItem(item: FavoriteItem): void {
-    MusicRouter.setMap(suscribeType.musicitem, item);
+    MusicRouter.setMap(suscribeType.favoriteItem, item);
   }
   public static async setUrl() {
     const url = await SearchModel.getAudioUrl();
-    MusicRouter.setMap(suscribeType.audiourl, url);
+    MusicRouter.setMap(suscribeType.audioUrl, url);
   }
   private static hooks: Map<
     string,
@@ -101,8 +101,9 @@ export class MusicRouter {
 }
 
 export const suscribeType = {
-  audiourl: "audioUrl",
-  vediourl: "videoUrl",
-  status: "status",
-  musicitem: "musicItem",
+  audioUrl: "audioUrl",
+  videoUrl: "videoUrl",
+  favoriteStatus: "favoriteStatus",
+  favoriteItem: "favoriteItem",
+  favoriteQuence: "favoriteQuence",
 };

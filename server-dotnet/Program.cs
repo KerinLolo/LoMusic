@@ -14,6 +14,8 @@ namespace LoMusic.Server
                 app.MapOpenApi();
             }
             Login.ToLogin(app);
+            // 小白璃修改：挂载注册接口。
+            Login.ToRegister(app);
             Favorites.AddFavorite(app);
             Favorites.CheckStatus(app);
             Favorites.DelFavorite(app);

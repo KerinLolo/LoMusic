@@ -2,9 +2,10 @@ import { useState, useEffect, useMemo } from "react";
 import "./Lyrics.css";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Sparkle } from "lucide-react";
-import { MusicRouter } from "@/viewmodles/musicrouter";
+import { MusicRouter, suscribeType } from "@/viewmodles/musicrouter";
+import type { FavoriteItem, FavoriteStatus } from "@/models/api/favorits";
 import type {Lyrics as LyricLine} from "@/models/maincontent/lyrics/lyrics";
-import { useAudioUrl, useMusicItem, useStatus } from "@/viewmodles/hooks";
+import { useAudioUrl } from "@/viewmodles/hooks";
 const sentences = [
   "暂时没有找到这首歌的同步歌词。",
   "那么千恋＊万花 GalGame王! 哈！老吴老吴老吴",
@@ -38,26 +39,30 @@ export default function Lyrics() {
   const [lyrics, setLyrics] = useState<LyricLine[]|null>(null);
   // const [audioUrl, setAudioUrl] = useState<string>(MusicRouter.getMap("audioUrl") ?? "");
   const audioUrl = useAudioUrl();
-  const status = useStatus();
-  const favoriteItem = useMusicItem();
-  // MusicRouter.register("audioUrl", setAudioUrl);
   useEffect(() => {
     let cancelled = false;
     const fetchMusicName = async () => {
       try {
+        const status: FavoriteStatus | undefined =
+          MusicRouter.getMap(suscribeType.favoriteStatus);
+        const item: FavoriteItem | undefined =
+          MusicRouter.getMap(suscribeType.favoriteItem);
         let name;
         let result;
-        console.debug("Lyrics status: ", status);
-        if (!status) {
-        name = await MusicRouter.getMusicName();
-        result = await MusicRouter.getLyrics();
-      }else{
-        name = {romaji:favoriteItem.musicName,native:favoriteItem.musicNameNative};
-        // const name_=name;
-        const artist={main:favoriteItem.artistNameMain,native:favoriteItem.artistNameNative};
-        result = await MusicRouter.getLyricsI(name, artist);
-      }
-        console.debug("lyrics fetched:", result);
+        if (status?.status) {
+          if (!item) {
+            console.warn("收藏播放缺少歌曲资料:", audioUrl);
+            return;
+          }
+          name = { romaji: item.musicName, native: item.musicNameNative };
+          result = await MusicRouter.getLyricsI(name, {
+            main: item.artistNameMain,
+            native: item.artistNameNative,
+          });
+        } else {
+          name = await MusicRouter.getMusicName();
+          result = await MusicRouter.getLyrics();
+        }
         if (!cancelled) {
           setMusicName(name.romaji);
           setLyrics(result);
@@ -67,7 +72,9 @@ export default function Lyrics() {
       }
     };
     void fetchMusicName();
-    return () => { cancelled = true;console.log("Lyrics unmounted, cancelled fetchMusicName"); };
+    return () => {
+      cancelled = true;
+    };
   }, [audioUrl]);
   return (
     <>

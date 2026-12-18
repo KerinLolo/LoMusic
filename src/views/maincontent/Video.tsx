@@ -1,5 +1,5 @@
 
-import "./Vedio.css";
+import "./Video.css";
 import { useVideoUrl } from "@/viewmodles/hooks";
 export default function Vedio() {
   const videoUrl = useVideoUrl();

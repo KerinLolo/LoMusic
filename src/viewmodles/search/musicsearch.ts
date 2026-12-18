@@ -21,7 +21,7 @@ export class MusicSearchModel {
     const json = await response.json();
     return json.data.songPagination.data;
   }
-  public static async getVedioUrl(cls: typeof SearchModel): Promise<string> {
+  public static async getVideoUrl(cls: typeof SearchModel): Promise<string> {
     const currentSearch = cls.getCurrentSearch();
     const data = await currentSearch.anime;
     return data[0].animethemes[0].animethemeentries[0].videos["nodes"][0].link;

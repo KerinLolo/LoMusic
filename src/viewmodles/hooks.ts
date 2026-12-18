@@ -1,17 +1,29 @@
 import { useEffect, useState } from "react";
-import { MusicRouter } from "./musicrouter";
-import type { FavoriteItem } from "@/models/api/favorits";
+import { MusicRouter, suscribeType } from "./musicrouter";
+import type { FavoriteItem, FavoriteStatus } from "@/models/api/favorits";
+
+// 小白璃修改：共用播放器的默认 URL，暂停或播完也不改变选中曲目。
+function getAudioUrl(): string {
+  return MusicRouter.getMap(suscribeType.audioUrl) ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg";
+}
+
+export function isCurrentTrack(musicUrl: string): boolean {
+  return !!musicUrl && musicUrl === getAudioUrl();
+}
+
+export function useIsCurrentTrack(musicUrl: string): boolean {
+  const audioUrl = useAudioUrl();
+  return !!musicUrl && musicUrl === audioUrl;
+}
 
 export function useAudioUrl(): string {
-  const [audioUrl, setAudioUrl] = useState<string>(
-    () => MusicRouter.getMap("audioUrl") ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg",
-  );
+  const [audioUrl, setAudioUrl] = useState<string>(getAudioUrl);
 
   useEffect(() => {
     const syncAudioUrl = () => {
-      setAudioUrl(MusicRouter.getMap("audioUrl") ?? "https://a.animethemes.moe/UchiageHanabi-ED1.ogg");
+      setAudioUrl(getAudioUrl());
     };
-    const unsubscribe = MusicRouter.subscribe("audioUrl", syncAudioUrl);
+    const unsubscribe = MusicRouter.subscribe(suscribeType.audioUrl, syncAudioUrl);
     syncAudioUrl(); 
     return unsubscribe;
   }, []);
@@ -20,43 +32,55 @@ export function useAudioUrl(): string {
 }
 export function useVideoUrl(): string {
   const [videoUrl, setVideoUrl] = useState<string>(
-    () => MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm",
+    () => MusicRouter.getMap(suscribeType.videoUrl) ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm",
   );
 
   useEffect(() => {
     const syncVideoUrl = () => {
-      setVideoUrl(MusicRouter.getMap("videoUrl") ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm");
+      setVideoUrl(MusicRouter.getMap(suscribeType.videoUrl) ?? "https://v.animethemes.moe/UchiageHanabi-ED1.webm");
     };
-    const unsubscribe = MusicRouter.subscribe("videoUrl", syncVideoUrl);
+    const unsubscribe = MusicRouter.subscribe(suscribeType.videoUrl, syncVideoUrl);
     syncVideoUrl(); 
     return unsubscribe;
   }, []);
 
   return videoUrl;
 }
-export function useStatus(): boolean {
-  const [status, setStatus] = useState<boolean>(
-    () => MusicRouter.getMap("status") ?? false,
+export function useFavoriteStatus(): FavoriteStatus {
+  const [favoriteStatus, setFavoriteStatus] = useState<FavoriteStatus>(
+    () => MusicRouter.getMap(suscribeType.favoriteStatus??{status:false,currentId:-1}),
   );
   useEffect(() => {
     const syncStatus = () => {
-      setStatus(MusicRouter.getMap("status") ?? false);
+      setFavoriteStatus(MusicRouter.getMap(suscribeType.favoriteStatus) ?? {status:false,currentId:-1});
     };
-    const unsubscribe = MusicRouter.subscribe("status", syncStatus);
+    const unsubscribe = MusicRouter.subscribe(suscribeType.favoriteStatus, syncStatus);
     syncStatus(); 
     return unsubscribe;
   }, []);
-  return status;
+  return favoriteStatus;
 }
-export function useMusicItem():FavoriteItem {
-  const [musicItem, setMusicItem] = useState<FavoriteItem>(MusicRouter.getMap("musicItem"));
+export function useFavoriteItem():FavoriteItem {
+  const [favoriteItem, setFavoriteItem] = useState<FavoriteItem>(MusicRouter.getMap(suscribeType.favoriteItem) );
   useEffect(() => {
-    const syncMusicItem = () => {
-      setMusicItem(MusicRouter.getMap("musicItem"));
+    const syncMusicItem = () => {    
+      setFavoriteItem(MusicRouter.getMap(suscribeType.favoriteItem));
     };
-    const unsubscribe = MusicRouter.subscribe("musicItem", syncMusicItem);
+    const unsubscribe = MusicRouter.subscribe(suscribeType.favoriteItem, syncMusicItem);
     syncMusicItem(); 
     return unsubscribe;
   }, []);
-  return musicItem;
+  return favoriteItem;
+}
+export function useFavoriteQuence():FavoriteItem[] {
+  const [favoriteQuence, setFavoriteQuence] = useState<FavoriteItem[]>(MusicRouter.getMap(suscribeType.favoriteQuence) );
+  useEffect(() => {
+    const syncFavoriteQuence = () => {    
+      setFavoriteQuence(MusicRouter.getMap(suscribeType.favoriteQuence));
+    };
+    const unsubscribe = MusicRouter.subscribe(suscribeType.favoriteQuence, syncFavoriteQuence);
+    syncFavoriteQuence(); 
+    return unsubscribe;
+  }, []);
+  return favoriteQuence;
 }

@@ -14,7 +14,7 @@ export function PlayVideoButton() {
       whileTap={reduceMotion ? undefined : { scale: 0.94 }}
       transition={{ type: "spring", stiffness: 420, damping: 21 }}
       onClick={async() => {
-        await MusicRouter.setVedioUrl();
+        await MusicRouter.setVideoUrl();
         navigate("/app/vedio");
       }}
     >

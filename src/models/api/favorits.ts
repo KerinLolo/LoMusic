@@ -5,5 +5,9 @@ export interface FavoriteItem {
     musicNameNative: string|null;
     artistNameMain: string;
     artistNameNative: string|null;
-    id?: number;
+    id: number|null;
+}
+export interface FavoriteStatus{
+    status: boolean;
+    currentId: number;
 }

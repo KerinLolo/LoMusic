@@ -97,6 +97,24 @@ namespace LoMusic.Sqlite
             var user = (Id: reader.GetInt64(0), PasswordHash: reader.GetString(1));
             return reader.Read() ? null : user;
         }
+        // 小白璃修改：查重和插入放在同一条写语句，避免并发注册同名用户。
+        internal static bool TryRegisterUser(string username, string passwordHash)
+        {
+            const string sql = """
+                INSERT INTO "user" (username, password)
+                SELECT $username, $password
+                WHERE NOT EXISTS (SELECT 1 FROM "user" WHERE username = $username)
+                """;
+            var parameters = new Dictionary<string, object?>
+            {
+                ["username"] = username,
+                ["password"] = passwordHash,
+            };
+            using var connection = new SqliteConnection(connStr);
+            connection.Open();
+            using var command = CreateCommand(connection, sql, parameters);
+            return command.ExecuteNonQuery() == 1;
+        }
         internal static int DeleteFavoriteByUrl(string musicUrl)
         {
             const string sql = "DELETE FROM music WHERE music_url = $music_url";

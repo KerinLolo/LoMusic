@@ -8,7 +8,7 @@ export class FavoritesApi {
     artistNameMain: string,
     artistNameNative: string|null=null,
     musicNameNative: string|null=null,
-    id?: number,
+    id: number|null=null,
   ): FavoriteItem {
     return {
       musicName,

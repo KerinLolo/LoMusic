@@ -1,4 +1,7 @@
 .logo {
+    /* 小白璃修改：换为原生按钮后保留原来的字体和内边距。 */
+    font-family: inherit;
+    padding: 0;
     display: flex;
     transition: all 0.4s;
     font-size: 30px;

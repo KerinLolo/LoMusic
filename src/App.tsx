@@ -5,7 +5,7 @@ import Login from './views/login/Login';
 import Lyrics from './views/maincontent/lyrics/Lyrics';
 import NavContent from './views/maincontent/nav/NavContent';
 import Introduce from './views/maincontent/introduce/Introduce';
-import Vedio from './views/maincontent/Vedio';
+import Vedio from './views/maincontent/Video';
 import Favarites from './views/maincontent/favorites/Favarites';
 function App() {
   return (

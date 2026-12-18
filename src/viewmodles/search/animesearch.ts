@@ -68,7 +68,7 @@ export class AnimeSearchModel {
       return json.data.search.anime;
     }
   }
-  public static async getVedioUrl(cls: typeof SearchModel): Promise<string> {
+  public static async getVideoUrl(cls: typeof SearchModel): Promise<string> {
     const currentSearch = cls.getCurrentSearch();
     const data = await currentSearch.anime;
     return data[AnimeSearchModel.musicData.animeIndex].animethemes[AnimeSearchModel.musicData.musicIndex].animethemeentries[0].videos["nodes"][0].link;

@@ -4,6 +4,7 @@ import type { FavoriteItem } from "@/models/api/favorits";
 import { MusicCard } from "./MusicCard";
 import { FavoritesApi } from "@/viewmodles/api/favorits";
 import { useEffect, useState } from "react";
+import { MusicRouter, suscribeType } from "@/viewmodles/musicrouter";
 
 export default function Favarites() {
   const _favoriteItems: FavoriteItem[] = [
@@ -45,6 +46,7 @@ export default function Favarites() {
         const _favoriteItems = await FavoritesApi.getFavoriteItems();
         console.log("获取收藏列表成功:", _favoriteItems);
         setFavoriteItems(_favoriteItems);
+        MusicRouter.setMap(suscribeType.favoriteQuence, _favoriteItems);
       } catch (error) {
         console.error("获取收藏列表失败:", error);
       }

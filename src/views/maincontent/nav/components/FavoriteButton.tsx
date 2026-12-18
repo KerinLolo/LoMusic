@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import "./CardButtons.css";
 import { SearchModel } from "@/viewmodles/search";
 import { FavoritesApi } from "@/viewmodles/api/favorits";
+import { isCurrentTrack } from "@/viewmodles/hooks";
 
 // 小白璃修改：收藏徽章的选中状态只用于视觉反馈。
 export function FavoriteButton() {
@@ -53,6 +54,8 @@ export function FavoriteButton() {
           );
           setIsFavorite(true);
         } else {
+          // 小白璃修改：当前选中的歌曲不允许取消收藏，暂停也一样。
+          if (isCurrentTrack(musicUrl)) return;
           await FavoritesApi.delFavoriteItem(
             FavoritesApi.makeFavoriteItem(
               musicName.romaji,

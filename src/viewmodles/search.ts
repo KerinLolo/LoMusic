@@ -91,10 +91,10 @@ export class SearchModel {
     const Model = SearchModel.dispatch(searchtype);
     return await Model.searchMusic(search);
   }
-  public static async getVedioUrl(): Promise<string> {
+  public static async getVideoUrl(): Promise<string> {
     const searchtype = SearchModel.getSearchType();
     const Model = SearchModel.dispatch(searchtype);
-    return await Model.getVedioUrl(SearchModel);
+    return await Model.getVideoUrl(SearchModel);
   }
   public static async getAudioUrl(): Promise<string> {
     const searchtype = SearchModel.getSearchType();

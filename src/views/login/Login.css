@@ -1,33 +1,102 @@
-.login{
-    background-image: url("@/assets/images/image2.jpg");
-    background-size: cover;
-    display: flex;
-    flex-direction: row;
-    flex:1;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100vh;
-
-}
-.login__container{
-    color: white;
-}
-.login__container > h1{
-    text-align: center;
-}
-.input-login{
-  background-color: #578ba6;
-  border: none;
-  padding: 1rem;
-  font-size: 1rem;
-  width: 13em;
-  border-radius: 1rem;
-  color: lightcoral;
-  box-shadow: 0 0.4rem rgb(101, 158, 207);
-  cursor: pointer;
+/* 小白璃修改：使用新插画，登录卡沿用预览的浅粉紫配色。 */
+.login {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 32px clamp(24px, 9vw, 150px);
+  background:
+    linear-gradient(90deg, transparent 38%, rgba(64, 50, 83, 0.12)),
+    url("@/assets/images/樱花夕照下的巫女与神社.png") 32% center / cover no-repeat,
+    #a783ad;
 }
 
-.input-login:focus {
-  outline-color: lightcoral;
+.login__container {
+  box-sizing: border-box;
+  width: min(100%, 336px);
+  padding: 27px 30px 18px;
+  border: 1px solid #fff1f5;
+  border-radius: 24px;
+  color: #422d43;
+  background: linear-gradient(155deg, #fff8fa, #f6eaf5);
+  box-shadow: 0 22px 50px #25234347, inset 0 1px 0 #fff;
+}
+
+.login__header {
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+.login__emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+  border-radius: 13px;
+  background: #f2dbeb;
+  color: #884e7b;
+}
+
+.login__header h1 {
+  margin: 0;
+  color: #4d3653;
+  font: 600 39px / 1.1 Georgia, serif;
+  letter-spacing: -1.7px;
+}
+
+.login__form {
+  display: grid;
+  gap: 6px;
+}
+
+.login__form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login__form label:not(:first-child) {
+  margin-top: 8px;
+}
+
+.login .login__submit {
+  margin-top: 12px;
+  border: 0;
+  background: linear-gradient(105deg, #795087, #a54c78);
+  box-shadow: 0 6px 16px #87457635;
+  font-weight: 650;
+}
+
+.login .login__submit:is(:hover, :active) {
+  background: linear-gradient(105deg, #865991, #ac527e);
+}
+
+.login .login__register {
+  justify-self: center;
+  height: 44px;
+  font-weight: 600;
+}
+
+/* 小白璃修改：两个切换入口共用玫瑰粉和轻微的文字阴影。 */
+.login button.login__register:enabled {
+  color: #a63f72;
+  text-shadow: 0 2px 5px #c65b923d;
+}
+
+.login button.login__register:enabled:is(:hover, :focus-visible) {
+  color: #8f305e;
+  text-shadow: 0 2px 6px #c65b9259;
+}
+
+@media (max-width: 620px) {
+  .login {
+    justify-items: center;
+    padding-inline: 18px;
+  }
+
+  .login__container {
+    padding-inline: 23px;
+  }
 }
