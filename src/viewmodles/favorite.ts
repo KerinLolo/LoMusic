@@ -9,11 +9,10 @@ public static changeAudioUrl(
   favoriteQuence: FavoriteItem[] | undefined,
   status: FavoriteStatus | undefined,
 ): string | null {
-  // 小白璃修改：搜索曲也可以沿收藏锚点切歌，不按播放来源拦截。
   if (!status || !favoriteQuence?.length) return null;
 
-  const index = favoriteQuence.findIndex(item => item.id === status.currentId);
-  if (index === -1) return null;
+  let index = favoriteQuence.findIndex(item => item.id === status.currentId);
+  if (index === -1) index = 0;
 
   const length = favoriteQuence.length;
   const next = favoriteQuence[(index + signal + length) % length];

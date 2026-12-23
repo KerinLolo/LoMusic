@@ -22,7 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
+LoMusic_网站设计报告.docx
 src/assets/fonts/*.ttf
 /server-dotnet/bin*
 /server-dotnet/obj*
